@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Profound Lakeshores — Modern</title>
+  <meta name="description" content="Profound Lakeshores — modern, responsive redevelopment" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Favicons (optional) -->
+  <link rel="icon" href="/favicon.ico" />
+
+  <style>
+    :root{
+      --color-primary: #0A2A4A; /* dark blue */
+      --color-accent: #D4AF37; /* gold */
+      --color-white: #ffffff;
+      --color-neutral: #F5F5F5;
+      --max-width: 1200px;
+      --radius: 12px;
+    }
+
+    *{box-sizing: border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Roboto', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      color:var(--color-primary);
+      background:var(--color-white);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      -webkit-text-size-adjust:100%;
+    }
+
+    .container{max-width:var(--max-width);margin:0 auto;padding:0 20px}
+
+    /* Header */
+    header{background:var(--color-white);border-bottom:1px solid rgba(10,42,74,0.06);position:sticky;top:0;z-index:60}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand .logo{width:46px;height:46px;border-radius:10px;background:linear-gradient(180deg,var(--color-primary),#063049);display:flex;align-items:center;justify-content:center;color:var(--color-white);font-weight:700}
+    .brand h1{font-family:'Poppins',sans-serif;margin:0;font-size:18px}
+    nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0}
+    nav a{color:var(--color-primary);text-decoration:none;font-weight:500}
+
+    .cta{display:inline-block;padding:10px 16px;border-radius:10px;background:var(--color-primary);color:var(--color-white);text-decoration:none;font-weight:600}
+
+    /* Mobile menu */
+    .menu-toggle{display:none;border:0;background:none;font-size:20px}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 520px;gap:30px;align-items:center;padding:64px 0}
+    .hero h2{font-family:'Poppins',sans-serif;font-size:40px;margin:0 0 18px;color:var(--color-primary)}
+    .hero p{margin:0 0 22px;color:rgba(10,42,74,0.78)}
+    .hero .hero-ill{width:100%;height:420px;border-radius:18px;overflow:hidden;background:var(--color-neutral);display:flex;align-items:center;justify-content:center}
+    .card{background:var(--color-white);box-shadow:0 8px 30px rgba(10,42,74,0.06);border-radius:14px;padding:20px}
+
+    /* Features */
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:48px 0}
+    .feature{background:var(--color-neutral);padding:22px;border-radius:12px}
+    .feature h3{margin:0 0 8px;font-family:'Poppins'}
+
+    /* Projects / Gallery */
+    .projects{padding:36px 0}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .project{border-radius:10px;overflow:hidden;background:var(--color-neutral);min-height:160px;display:flex;align-items:flex-end;padding:14px}
+
+    /* Contact */
+    .contact{background:linear-gradient(180deg,var(--color-white),var(--color-neutral));padding:48px;border-radius:16px}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+    footer{padding:28px 0;color:rgba(10,42,74,0.65)}
+
+    /* Utilities */
+    .muted{color:rgba(10,42,74,0.65)}
+
+    /* Responsive */
+    @media (max-width:1000px){
+      .hero{grid-template-columns:1fr;}
+      .hero .hero-ill{height:320px}
+      .features{grid-template-columns:repeat(2,1fr)}
+      .grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:680px){
+      .nav{padding:12px 0}
+      nav ul{display:none}
+      .menu-toggle{display:block}
+      .features{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
+      .form-row{grid-template-columns:1fr}
+    }
+
+    /* small details */
+    .badge{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(212,175,55,0.1);color:var(--color-primary);font-weight:600}
+
+    .btn-secondary{padding:10px 14px;border-radius:10px;background:transparent;border:1px solid rgba(10,42,74,0.08);display:inline-block}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">PL</div>
+        <div>
+          <h1>Profound Lakeshores</h1>
+          <div class="muted" style="font-size:12px">Real Estate • Waterfront Developments</div>
+        </div>
+      </div>
+
+      <nav>
+        <button class="menu-toggle" aria-label="Toggle menu" onclick="toggleMenu()">☰</button>
+        <ul id="navlist">
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div style="display:flex;gap:12px;align-items:center">
+        <a class="btn-secondary" href="#projects">Our Work</a>
+        <a class="cta" href="#contact">Get in touch</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero" aria-label="Hero">
+      <div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+          <span class="badge">Premium Waterfront Living</span>
+        </div>
+        <h2>Designing beautiful, sustainable lakeshore communities</h2>
+        <p>Profound Lakeshores delivers thoughtfully planned waterfront developments that balance lifestyle, sustainability and long-term value. We specialise in master planning, landscape-led design and premium residential communities.</p>
+        <div style="display:flex;gap:12px;margin-top:18px">
+          <a class="cta" href="#projects">Explore Projects</a>
+          <a class="btn-secondary" href="#about">Learn more</a>
+        </div>
+
+        <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap">
+          <div class="card" style="min-width:200px">
+            <h3 style="margin:0 0 8px">Years experience</h3>
+            <p class="muted" style="margin:0">15+ years delivering waterfront & mixed-use developments</p>
+          </div>
+          <div class="card" style="min-width:200px">
+            <h3 style="margin:0 0 8px">Award-winning</h3>
+            <p class="muted" style="margin:0">PGD 2023 — Best Sustainable Development (example)</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-ill">
+        <!-- Replace with the original hero image (optimized) -->
+        <img src="images/hero.jpg" alt="Profound Lakeshores hero" style="width:100%;height:100%;object-fit:cover;display:block" />
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="services" class="features" aria-label="Services">
+      <div class="feature">
+        <h3>Master Planning</h3>
+        <p class="muted">Comprehensive masterplans that respect ecology and shoreline dynamics.</p>
+      </div>
+      <div class="feature">
+        <h3>Landscape Design</h3>
+        <p class="muted">Native planting, accessible waterfronts and resilient landscapes.</p>
+      </div>
+      <div class="feature">
+        <h3>Project Delivery</h3>
+        <p class="muted">From feasibility to construction, coordinated delivery teams.</p>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="projects">
+      <h2 style="font-family:'Poppins';margin-bottom:18px">Selected Projects</h2>
+      <div class="grid">
+        <div class="project"><img src="images/proj1.jpg" alt="Project 1" style="width:100%;height:100%;object-fit:cover;display:block" /></div>
+        <div class="project"><img src="images/proj2.jpg" alt="Project 2" style="width:100%;height:100%;object-fit:cover;display:block" /></div>
+        <div class="project"><img src="images/proj3.jpg" alt="Project 3" style="width:100%;height:100%;object-fit:cover;display:block" /></div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" style="padding:36px 0;display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:start">
+      <div>
+        <h2 style="font-family:'Poppins';margin-top:0">About Profound Lakeshores</h2>
+        <p class="muted">We are a design-led development firm focused on waterfront residential communities. Our approach is to combine strong urban design with rigorous environmental stewardship.</p>
+
+        <ul style="margin-top:18px;color:rgba(10,42,74,0.78)">
+          <li>Site selection & feasibility</li>
+          <li>Community consultation</li>
+          <li>Design & planning approvals</li>
+        </ul>
+
+        <p style="margin-top:18px" class="muted">Want to discuss a site or opportunity? Contact our team for an initial conversation.</p>
+      </div>
+
+      <aside class="card">
+        <h3 style="margin-top:0">At a glance</h3>
+        <p class="muted" style="margin:0 0 8px">Headquarters: Your City</p>
+        <p class="muted" style="margin:0 0 8px">Email: info@theprofounddevelopers.com</p>
+        <p class="muted" style="margin:0">Phone: +1 555 123 4567</p>
+      </aside>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="padding:32px 0">
+      <h2 style="font-family:'Poppins'">Get in touch</h2>
+      <div class="contact" style="display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start">
+        <form class="" onsubmit="handleSubmit(event)" novalidate>
+          <div class="form-row">
+            <input required type="text" name="name" placeholder="Your name" style="padding:12px;border-radius:8px;border:1px solid rgba(10,42,74,0.06)" />
+            <input required type="email" name="email" placeholder="Email" style="padding:12px;border-radius:8px;border:1px solid rgba(10,42,74,0.06)" />
+          </div>
+          <div style="margin-top:12px">
+            <input type="text" name="subject" placeholder="Subject" style="padding:12px;border-radius:8px;border:1px solid rgba(10,42,74,0.06);width:100%" />
+          </div>
+          <div style="margin-top:12px">
+            <textarea name="message" placeholder="Message" rows="6" style="padding:12px;border-radius:8px;border:1px solid rgba(10,42,74,0.06);width:100%"></textarea>
+          </div>
+          <div style="margin-top:12px;display:flex;gap:12px">
+            <button class="cta" type="submit">Send message</button>
+            <button class="btn-secondary" type="reset">Reset</button>
+          </div>
+        </form>
+
+        <div>
+          <h3 style="margin-top:0">Office</h3>
+          <p class="muted">123 Lakeshore Avenue<br/>City, State, ZIP</p>
+          <div style="margin-top:18px">
+            <strong>Business hours</strong>
+            <p class="muted" style="margin:6px 0">Mon — Fri: 9:00 — 17:30</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px"><div class="logo" style="width:36px;height:36px">PL</div><div style="font-weight:600">Profound Lakeshores</div></div>
+        <div class="muted" style="font-size:13px;margin-top:8px">© <span id="year"></span> Profound Lakeshores — All rights reserved</div>
+      </div>
+      <div class="muted">Designed & redeveloped — by your team</div>
+    </div>
+  </footer>
+
+  <script>
+    // small UI scripts
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function toggleMenu(){
+      const nav = document.getElementById('navlist');
+      if(nav.style.display === 'flex') nav.style.display = '';
+      else nav.style.display = 'flex';
+    }
+
+    function handleSubmit(e){
+      e.preventDefault();
+      alert('Thanks — your message has been noted. Replace this handler with your backend endpoint or form provider (e.g., Formspree, Netlify Forms, or a server API).');
+      e.target.reset();
+    }
+
+    // Accessibility: keyboard close menu on ESC
+    document.addEventListener('keydown', (ev)=>{
+      if(ev.key === 'Escape'){
+        const nav = document.getElementById('navlist'); if(nav) nav.style.display='';
+      }
+    });
+  </script>
+
+  <!--
+    Notes & Deployment instructions (also in README below):
+
+    - Replace images/hero.jpg, images/proj1.jpg, proj2.jpg, proj3.jpg with optimized versions from the current site.
+      Aim for WebP where possible. Keep sizes under ~200-400KB for hero and ~100-200KB for thumbnails.
+
+    - Local preview: open this file in a browser or run a static server (e.g., `npx http-server` or VSCode Live Server).
+
+    - For contacting/lead capture: integrate a form backend. As a quick option use Netlify Forms or Formspree.
+
+    - Deploy to Vercel:
+      1) Create a Git repository containing this file (index.html) and an `images/` folder.
+      2) Sign into Vercel and "Import Project" from your Git repo — Vercel will serve it as a static site.
+
+    - Deploy to Netlify:
+      1) Push to GitHub. In Netlify, choose "New site from Git" and select repository.
+      2) Configure build command: none (static), publish directory: root (or `/`). Netlify will publish.
+
+    - Accessibility & SEO:
+      * Add proper ALT text to images (currently placeholders).
+      * Consider adding structured data (JSON-LD) for organization and contact info.
+
+    - Performance:
+      * Compress images (use `cwebp` or online tools). Use `loading="lazy"` for non-critical images.
+      * Consider using a CDN for images (Vercel & Netlify provide edge caching by default).
+
+  -->
+
+</body>
+</html>
